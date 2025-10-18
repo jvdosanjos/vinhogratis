@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinho Grátis 🍷</title>
+  <style>
+    :root{
+      --bg-1: #0f1724; /* deep navy */
+      --bg-2: #3b1f2b; /* burgundy */
+      --accent: #c76b7b; /* rose accent */
+      --card: rgba(255,255,255,0.04);
+      --glass: #ffd7e0;
+      --glass-fill: #7a1120;
+      --radius: 18px;
+      --max-width: 900px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Helvetica Neue', Arial;
+      color:#fff;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(199,107,123,0.08), transparent),
+                  linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 20px;
+      line-height:1.4;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius: 20px;
+      padding: clamp(20px,4vw,48px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap: clamp(18px,3vw,32px);
+      align-items:center;
+    }
+
+    .hero{
+      padding: 12px 8px;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:clamp(28px,4.2vw,42px);
+      letter-spacing:-0.02em;
+      color: #ffefef;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      opacity:0.92;
+      color: #f6e7e9;
+      font-size:clamp(14px,2.2vw,16px);
+    }
+
+    .notes{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .chip{
+      background: rgba(255,255,255,0.03);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:#ffeef2;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .promo{
+      background:var(--card);
+      padding:28px;
+      border-radius:16px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      min-height:260px;
+      position:relative;
+    }
+    .promo .label{font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:6px}
+    .free-btn{
+      appearance:none;
+      border:0;
+      background: linear-gradient(180deg,var(--accent), #8f2540);
+      color:white;
+      padding: clamp(14px,2.6vw,20px) clamp(28px,6vw,34px);
+      border-radius:999px;
+      font-size:clamp(18px,3.8vw,22px);
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 30px rgba(199,107,123,0.15), inset 0 -2px 8px rgba(0,0,0,0.15);
+      transition: transform .18s ease, box-shadow .18s ease;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+    }
+    .free-btn:active{transform:translateY(2px) scale(.997)}
+
+    .promo small{display:block; margin-top:10px; opacity:0.9; font-size:13px}
+
+    .bottle{
+      position:absolute;
+      right: -40px;
+      bottom: -30px;
+      width:160px;
+      opacity:0.08;
+      transform: rotate(-12deg);
+      pointer-events:none;
+    }
+
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr}
+      .promo{order:-1}
+      .bottle{display:none}
+    }
+
+    @media (max-width:420px){
+      .free-btn{font-size:18px;padding:12px 18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="hero" aria-hidden="false">
+      <h1>Descubra o prazer do vinho</h1>
+      <p class="lead">Uma página temática feita para celebrar sabores, aromas e boas companhias. Clique no botão ao lado para uma surpresa — promessas de "vinho grátis" com muito charme (e uma dose de brincadeira!).</p>
+      <div class="notes" aria-hidden="true">
+        <span class="chip">Enófilos bem-vindos</span>
+        <span class="chip">Design responsivo</span>
+        <span class="chip">Acessível & suave</span>
+      </div>
+    </div>
+
+    <aside class="promo" aria-labelledby="promo-title">
+      <div>
+        <div class="label">Oferta limitada</div>
+        <!-- Botão que redireciona -->
+        <button class="free-btn" id="freeWineBtn">🍷 Vinho Grátis</button>
+        <small>Sem cadastro — apenas um toque para revelar a surpresa.</small>
+      </div>
+      <svg class="bottle" viewBox="0 0 200 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(20,10)">
+          <path d="M80 10 h40 v30 c0 8 -6 12 -12 12 h-16 c-6 0 -12 -4 -12 -12 z" fill="#fff" />
+          <rect x="82" y="50" width="36" height="420" rx="20"/>
+          <ellipse cx="100" cy="498" rx="45" ry="22"/>
+        </g>
+      </svg>
+    </aside>
+  </div>
+
+  <script>
+    const btn = document.getElementById('freeWineBtn');
+    btn.addEventListener('click', () => {
+      // Redireciona para a página index2.html
+      window.location.href = "index2.html";
+    });
+  </script>
+</body>
+</html>
